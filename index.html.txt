@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по Математика - 5. клас</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .question-card {
+            transition: transform 0.2s;
+        }
+        .question-card:hover {
+            transform: translateY(-2px);
+        }
+        input[type="radio"]:checked + span {
+            color: #2563eb;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen py-10 px-4">
+    <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-blue-600 p-8 text-white text-center">
+            <h1 class="text-3xl font-bold mb-2">Тест по Математика за 5. клас</h1>
+            <p class="text-blue-100 italic">Обикновени дроби, уравнения и проценти</p>
+        </div>
+
+        <div class="p-8">
+            <!-- User Info -->
+            <div class="mb-10 p-6 bg-blue-50 rounded-xl border border-blue-100">
+                <label for="student-name" class="block text-sm font-semibold text-blue-900 mb-2">Име на ученика:</label>
+                <input type="text" id="student-name" placeholder="Въведете Вашето име..." 
+                    class="w-full md:w-1/2 p-3 border border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+
+            <form id="quiz-form">
+                <div id="questions-container" class="space-y-8">
+                    <!-- Questions will be generated here -->
+                </div>
+
+                <!-- Action Button -->
+                <div class="mt-12 text-center">
+                    <button type="button" id="submit-quiz" 
+                        class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-12 rounded-full text-lg shadow-lg transition-all active:scale-95">
+                        Провери резултата
+                    </button>
+                </div>
+            </form>
+
+            <!-- Results Section -->
+            <div id="results" class="hidden mt-12 p-8 border-t-2 border-slate-100 text-center">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4" id="result-score"></h2>
+                <div class="inline-block p-6 rounded-2xl mb-4" id="result-grade-container">
+                    <span class="text-5xl font-black" id="result-grade"></span>
+                </div>
+                <p class="text-slate-600 text-lg" id="result-feedback"></p>
+                <button onclick="window.location.reload()" class="mt-8 text-blue-600 hover:underline font-medium">Опитай теста отново</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "Пресметнете стойността на израза: $\\frac{3}{4} \\cdot \\frac{8}{9} + \\frac{1}{3}$",
+                options: ["$1$", "$\\frac{2}{3}$", "$\\frac{11}{12}$", "$\\frac{4}{9}$"],
+                correct: 0
+            },
+            {
+                q: "Намерете стойността на израза: $(2 \\frac{1}{2} - \\frac{3}{4}) : \\frac{7}{8}$",
+                options: ["$1 \\frac{1}{2}$", "$\\frac{49}{32}$", "$2$", "$1$"],
+                correct: 2
+            },
+            {
+                q: "Пресметнете: $\\frac{5}{6} : (\\frac{2}{3} \\cdot \\frac{5}{4})$",
+                options: ["$1$", "$\\frac{25}{36}$", "$\\frac{5}{6}$", "$0$"],
+                correct: 0
+            },
+            {
+                q: "Намерете $x$ в уравнението: $x + \\frac{2}{5} = \\frac{7}{10}$",
+                options: ["$\\frac{9}{15}$", "$\\frac{3}{10}$", "$1 \\frac{1}{10}$", "$\\frac{1}{2}$"],
+                correct: 1
+            },
+            {
+                q: "Намерете неизвестното умаляемо $x$: $x - \\frac{3}{8} = 1 \\frac{1}{4}$",
+                options: ["$1 \\frac{5}{8}$", "$\\frac{7}{8}$", "$1 \\frac{4}{12}$", "$2$"],
+                correct: 0
+            },
+            {
+                q: "Намерете неизвестния умалител $x$: $\\frac{11}{12} - x = \\frac{1}{4}$",
+                options: ["$\\frac{10}{8}$", "$1 \\frac{1}{6}$", "$\\frac{5}{12}$", "$\\frac{2}{3}$"],
+                correct: 3
+            },
+            {
+                q: "Решете уравнението за $x$: $x \\cdot \\frac{4}{7} = \\frac{8}{21}$",
+                options: ["$\\frac{32}{147}$", "$\\frac{2}{3}$", "$1 \\frac{1}{2}$", "$\\frac{1}{2}$"],
+                correct: 1
+            },
+            {
+                q: "Намерете $x$: $3 \\cdot \\frac{2}{9} + (1 - \\frac{1}{3}) : 2$",
+                options: ["$\\frac{5}{6}$", "$\\frac{1}{3}$", "$1$", "$\\frac{4}{9}$"],
+                correct: 2
+            },
+            {
+                q: "Колко е $25\\%$ от $120$?",
+                options: ["$25$", "$30$", "$40$", "$60$"],
+                correct: 1
+            },
+            {
+                q: "Намерете число, ако $15\\%$ от него са равни на $45$.",
+                options: ["$300$", "$675$", "$150$", "$450$"],
+                correct: 0
+            },
+            // Word problems (Percentages)
+            {
+                q: "(Текстова задача) Панталон струва $80$ лв. През сезонно намаление цената му пада с $20\\%$. Колко лева е новата цена?",
+                options: ["$16$ лв.", "$72$ лв.", "$64$ лв.", "$60$ лв."],
+                correct: 2
+            },
+            {
+                q: "(Текстова задача) В един клас има $25$ ученици. $40\\%$ от тях са момчета. Колко момичета има в класа?",
+                options: ["$15$", "$10$", "$12$", "$20$"],
+                correct: 0
+            },
+            {
+                q: "(Текстова задача) Велосипедист изминал $36$ км, което е $60\\%$ от целия маршрут. Колко км е целият маршрут?",
+                options: ["$54$ км", "$60$ км", "$100$ км", "$21,6$ км"],
+                correct: 1
+            },
+            {
+                q: "(Текстова задача) От $500$ гр разтвор, $15\\%$ са захар. Колко грама захар има в разтвора?",
+                options: ["$75$ гр", "$50$ гр", "$150$ гр", "$425$ гр"],
+                correct: 0
+            },
+            {
+                q: "(Текстова задача) Книга има $240$ стр. Иван прочел $25\\%$ от нея, а след това $\\frac{1}{3}$ от останалите. Колко му остават?",
+                options: ["$100$", "$120$", "$140$", "$80$"],
+                correct: 1
+            },
+            {
+                q: "(Текстова задача) Семейство харчи $35\\%$ от бюджета си за храна и $20\\%$ за сметки. Ако бюджетът е $2000$ лв., колко лв. остават?",
+                options: ["$1100$ лв.", "$1000$ лв.", "$900$ лв.", "$1300$ лв."],
+                correct: 2
+            },
+            {
+                q: "(Текстова задача) Работник изпълнил $75\\%$ от поръчка. Остават му още $12$ детайла. Колко е общият брой детайли?",
+                options: ["$36$", "$48$", "$60$", "$40$"],
+                correct: 1
+            },
+            {
+                q: "(Текстова задача) Фермер засадил $40$ дка с пшеница, което е с $25\\%$ повече от слънчогледа. Колко дка е слънчогледът?",
+                options: ["$32$ дка", "$30$ дка", "$50$ дка", "$35$ дка"],
+                correct: 0
+            },
+            {
+                q: "Намерете $x$: $\\frac{3}{5} \\cdot x + \\frac{1}{2} = 1 \\frac{1}{10}$",
+                options: ["$1$", "$\\frac{1}{2}$", "$\\frac{3}{5}$", "$2$"],
+                correct: 1
+            },
+            {
+                q: "Колко е $120\\%$ от $50$?",
+                options: ["$50$", "$60$", "$70$", "$120$"],
+                correct: 1
+            }
+        ];
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            questions.forEach((item, idx) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question-card p-6 bg-slate-50 rounded-xl border border-slate-200';
+                qDiv.innerHTML = `
+                    <p class="text-lg font-bold text-slate-800 mb-4">${idx + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${item.options.map((opt, optIdx) => `
+                            <label class="flex items-center p-3 bg-white border border-slate-200 rounded-lg cursor-pointer hover:border-blue-400 transition-colors">
+                                <input type="radio" name="q${idx}" value="${optIdx}" class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                                <span class="ml-3 text-slate-700">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(qDiv);
+            });
+        }
+
+        function getGrade(score) {
+            const percent = (score / questions.length) * 100;
+            if (percent >= 90) return { grade: "Отличен 6", color: "bg-green-100 text-green-700" };
+            if (percent >= 75) return { grade: "Много добър 5", color: "bg-blue-100 text-blue-700" };
+            if (percent >= 55) return { grade: "Добър 4", color: "bg-yellow-100 text-yellow-700" };
+            if (percent >= 35) return { grade: "Среден 3", color: "bg-orange-100 text-orange-700" };
+            return { grade: "Слаб 2", color: "bg-red-100 text-red-700" };
+        }
+
+        document.getElementById('submit-quiz').addEventListener('click', () => {
+            const name = document.getElementById('student-name').value.trim();
+            if (!name) {
+                alert("Моля, въведете Вашето име!");
+                document.getElementById('student-name').focus();
+                return;
+            }
+
+            let score = 0;
+            questions.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+                if (selected && parseInt(selected.value) === item.correct) {
+                    score++;
+                }
+            });
+
+            // Display Results
+            const resultsSection = document.getElementById('results');
+            const scoreDisplay = document.getElementById('result-score');
+            const gradeDisplay = document.getElementById('result-grade');
+            const gradeContainer = document.getElementById('result-grade-container');
+            const feedbackDisplay = document.getElementById('result-feedback');
+
+            const result = getGrade(score);
+
+            scoreDisplay.innerText = `${name}, Вашият резултат е ${score} от ${questions.length}`;
+            gradeDisplay.innerText = result.grade;
+            gradeContainer.className = `inline-block p-6 rounded-2xl mb-4 ${result.color}`;
+            feedbackDisplay.innerText = `Успеваемост: ${((score / questions.length) * 100).toFixed(1)}%`;
+
+            resultsSection.classList.remove('hidden');
+            window.scrollTo({ top: resultsSection.offsetTop, behavior: 'smooth' });
+            
+            // Disable inputs
+            document.querySelectorAll('input').forEach(input => input.disabled = true);
+            document.getElementById('submit-quiz').disabled = true;
+            document.getElementById('submit-quiz').classList.add('opacity-50', 'cursor-not-allowed');
+        });
+
+        // Initialize
+        window.onload = renderQuestions;
+    </script>
+</body>
+</html>
